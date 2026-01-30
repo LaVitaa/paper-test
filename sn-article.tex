@@ -1,0 +1,1050 @@
+%Version 3.1 December 2024
+% See section 11 of the User Manual for version history
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%                                                                 %%
+%% Please do not use \input{...} to include other tex files.       %%
+%% Submit your LaTeX manuscript as one .tex document.              %%
+%%                                                                 %%
+%% All additional figures and files should be attached             %%
+%% separately and not embedded in the \TeX\ document itself.       %%
+%%                                                                 %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%%\documentclass[referee,sn-basic]{sn-jnl}% referee option is meant for double line spacing
+
+%%=======================================================%%
+%% to print line numbers in the margin use lineno option %%
+%%=======================================================%%
+
+%%\documentclass[lineno,pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%=========================================================================================%%
+%% the documentclass is set to pdflatex as default. You can delete it if not appropriate.  %%
+%%=========================================================================================%%
+
+%%\documentclass[sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+
+%%Note: the following reference styles support Namedate and Numbered referencing. By default the style follows the most common style. To switch between the options you can add or remove Numbered in the optional parenthesis. 
+%%The option is available for: sn-basic.bst, sn-chicago.bst%  
+
+
+%%\documentclass[pdflatex,sn-nature]{sn-jnl}% Style for submissions to Nature Portfolio journals
+%%\documentclass[pdflatex,sn-basic]{sn-jnl}% Basic Springer Nature Reference Style/Chemistry Reference Style
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Math and Physical Sciences Numbered Reference Style
+%%\documentclass[pdflatex,sn-mathphys-ay]{sn-jnl}% Math and Physical Sciences Author Year Reference Style
+%%\documentclass[pdflatex,sn-aps]{sn-jnl}% American Physical Society (APS) Reference Style
+%%\documentclass[pdflatex,sn-vancouver-num]{sn-jnl}% Vancouver Numbered Reference Style
+%%\documentclass[pdflatex,sn-vancouver-ay]{sn-jnl}% Vancouver Author Year Reference Style
+%%\documentclass[pdflatex,sn-apa]{sn-jnl}% APA Reference Style
+%%\documentclass[pdflatex,sn-chicago]{sn-jnl}% Chicago-based Humanities Reference Style
+
+%%%% Standard Packages
+%%<additional latex packages if required can be included here>
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+\usepackage{indentfirst}
+\usepackage{caption} 
+\captionsetup{justification=centering}  
+\usepackage{rotating} 
+\usepackage{algorithmic}
+\usepackage{amssymb}  
+\usepackage{array}    
+\usepackage{multirow} 
+\usepackage{longtable}
+%%%%
+
+%%%%%=============================================================================%%%%
+%%%%  Remarks: This template is provided to aid authors with the preparation
+%%%%  of original research articles intended for submission to journals published 
+%%%%  by Springer Nature. The guidance has been prepared in partnership with 
+%%%%  production teams to conform to Springer Nature technical requirements. 
+%%%%  Editorial and presentation requirements differ among journal portfolios and 
+%%%%  research disciplines. You may find sections in this template are irrelevant 
+%%%%  to your work and are empowered to omit any such section if allowed by the 
+%%%%  journal you intend to submit to. The submission guidelines and policies 
+%%%%  of the journal take precedence. A detailed User Manual is available in the 
+%%%%  template package for technical guidance.
+%%%%%=============================================================================%%%%
+
+%% as per the requirement new theorem styles can be included as shown below
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%  meant for continuous numbers
+%%\newtheorem{theorem}{Theorem}[section]% meant for sectionwise numbers
+%% optional argument [theorem] produces theorem numbering sequence instead of independent numbers for Proposition
+\newtheorem{proposition}[theorem]{Proposition}% 
+%%\newtheorem{proposition}{Proposition}% to get separate numbers for theorem and proposition etc.
+
+\theoremstyle{thmstyletwo}%
+\newtheorem{example}{Example}%
+\newtheorem{remark}{Remark}%
+
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\raggedbottom
+%%\unnumbered% uncomment this for unnumbered level heads
+
+\begin{document}
+
+\title[Article Title]{A Human Learning Optimization Algorithm with Reinforcement Learning}
+
+%%=============================================================%%
+%% GivenName	-> \fnm{Joergen W.}
+%% Particle	-> \spfx{van der} -> surname prefix
+%% FamilyName	-> \sur{Ploeg}
+%% Suffix	-> \sfx{IV}
+%% \author*[1,2]{\fnm{Joergen W.} \spfx{van der} \sur{Ploeg} 
+%%  \sfx{IV}}\email{iauthor@gmail.com}
+%%=============================================================%%
+
+\author[1]{\fnm{Chaolin} \sur{Qian}}\email{chaolinqian@shu.edu.cn}
+\author[1]{\fnm{Cheng} \sur{Zhou}}
+\author*[1,2]{\fnm{Ling} \sur{Wang}}\email{wangling@shu.edu.cn}
+
+\author[1]{\fnm{Qi} \sur{Shen}}
+\author[1]{\fnm{Minrui} \sur{Fei}}
+\author[3]{\fnm{Panos M.} \sur{Pardalos}}
+\equalcont{These authors contributed equally to this work.}
+
+\affil*[1]{\orgdiv{Shanghai Key Laboratory of Power Station Automation Technology,School of Mechatronics Engineering and Automation,}, \orgname{Shanghai University}, \orgaddress{\street{Shangda road}, \city{Shanghai}, \postcode{200444},\state{Shanghai },\country{China}}}
+
+\affil[2]{\orgdiv{Sino-European School of Technology}, \orgname{Shanghai University}, \orgaddress{\street{Shangda road}, \city{Shanghai}, \postcode{200444},\state{Shanghai },\country{China}}}
+
+\affil[3]{\orgdiv{Center for Applied Optimization, Department of Industrial and Systems Engineering }, \orgname{Department of Industrial and Systems Engineering }, \orgaddress{\street{Rhines Hall }, \city{Gainesville }, \postcode{FL 32611}, \state{Florida }, \country{USA}}}
+
+%%==================================%%
+%% Sample for unstructured abstract %%
+%%==================================%%
+
+\abstract{Human Learning Optimization (HLO) is a novel metaheuristic algorithm that mimics the cognitive process of human learning. However, the standard HLO is developed based on a simplified human learning model and only simulates the three learning behaviors of humans, i.e. the random learning, the individual imitation learning and social imitation learning, which limits the global search ability of HLO. Reinforcement learning (RL) is a very powerful learning strategy, which mirrors the fundamental mechanisms of human learning by emphasizing reward-driven adaptation, and it has been a cornerstone of both artificial intelligence and behavioral psychology. Motivated by this reality, this paper proposes a new Human Learning Optimization with Reinforcement Learning (HLORL), which develops an individual reinforcement learning operator (IRLO) based on reinforcement learning mechanisms and integrated into the framework of HLO. Based on the individual learning experience, the IRLO can efficiently and dynamically choose the optimal learning action and the corresponding value, thereby enhancing the algorithm's global search capability. The simulation result on the CEC14 and CEC17 benchmark sets demonstrates that HLORL is obviously superior to the compared algorithms.
+}
+
+%%================================%%
+%% Sample for structured abstract %%
+%%================================%%
+
+% \abstract{\textbf{Purpose:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Methods:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Results:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.
+% 
+% \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
+
+\keywords{Human learning optimization , Metaheuristic ,Reinforcement learning , Individual learning , Social learning ,Random learning }
+
+%%\pacs[JEL Classification]{D8, H51}
+
+%%\pacs[MSC Classification]{35A01, 65L10, 65L12, 65L20, 65L70}
+
+\maketitle
+
+\section{Introduction}\label{sec1}
+
+Meta-heuristic is a noticeable group of algorithms to solve optimization problems, which are mostly inspired by the foraging learning behavior of animals, such as Ant Colony Optimization (ACO)\cite{bib1}, Particle Swarm Optimization (PSO)\cite{bib2}and Artificial Bee Colony Algorithm (ABC)\cite{bib3}. It’s widely acknowledged that human beings are the most intelligent specie on the earth due to the most powerful learning and thinking abilities than other creatures. Therefore, it’s reasonable to assume that meta-heuristic algorithm based on human learning mechanisms may be more promising. Inspired by human learning mechanism, Wang et al. proposed a new meta-heuristic algorithm named Human Learning Optimization algorithm (HLO)\cite{bib4}, which achieved optimal solutions on the 5.100 and 10.100 multi-dimensional knapsack problems\cite{bib5} and the hybrid-coded benchmark problems\cite{bib6}.
+
+In basic HLO, three learning operators, namely random learning operator (RLO), individual learning operator (ILO) and social learning operator (SLO). Two critical parameters, denoted as pr and pi, determines the probability of choosing each operator. Therefore, an important aspect to improve HLO is adjusting both or either of these two parameters. Yang et al.\cite{bib7} proposed a sine-cosine adaptive human learning optimization algorithm (SCHLO) which adjusts parameters pr, pi based on the sine-cosine adaptive mechanism to dynamically enhance the search efficiency and addresses the absence of a monotonic linear adaptive mechanism in complex optimization problems. Improved Adaptive Human Learning Optimization (IAHLO)\cite{bib8} increases pr in the beginning phase, emphasizing global exploration, and decreases pr in the ending phase, focusing on local exploitation. Later, an improved human learning optimization algorithm with self-tuning random learning strategy (HLOSRL)\cite{bib9} is proposed so that the algorithm dynamically adjusts the pr based on population diversity, balancing algorithmic exploration and exploitation effectively. An adaptive Human Learning Optimization algorithm with enhanced exploration-exploitation balance (AHLOee) presents a refined strategy\cite{bib10}, where a new adaptive pr strategy is devised that increases pr during the initial stages of the algorithm and decreases after a specified number of iterations, catering to the diverse requirements of HLO at different stages of the iteration process.
+
+In addition to tuning the parameters pr and pi, there have been efforts to integrate HLO with other learning strategies, aiming to devise novel operators that enhance the overall performance of HLO. Zhang et al.\cite{bib11} proposed a human learning optimization with reasoning learning (HLOR) algorithm that designs a social reasoning learning operator (SRLO) using multiple social information sources to improve the global search capability. A human learning optimization algorithm with competitive and cooperative learning (HLOCC)\cite{bib12} developed a competitive and cooperative learning operator (CCLO), which compares the current individual with randomly selected individuals from other populations. The individual with the best solution is acknowledged as the winner, while the loser needs to learn from the winner's experience. Zhang et al.\cite{bib13} incorporated Bayesian inference into HLO, introducing a novel algorithm called Bayesian Inference Learning Human Learning Optimization (HLOBIL), which leverages Bayesian inference learning operators (BILO) to employ inference strategies, thereby enhancing learning efficiency. Contrary to these efforts focused on designing new operators, there has also been exploration into integrating HLO with other algorithms. Fan et al.\cite{bib14}] combined Variable Neighborhood Search (VNS) and the HLO for Serial-batching group scheduling successfully. Zhang et al.\cite{bib15} proposed the Differential Human Learning Optimization Algorithm (DEHLO) by incorporating a differential evolution strategy, wherein the algorithm learns from the optimal solutions of other individuals to enhance its optimization capability. Wang et al. \cite{bib16} Integrated it with Particle Swarm Optimization (PSO), proposed the IHLO algorithm, utilized the particle update mechanism of PSO to improve the operator update process of HLO, and adopted nonlinear dynamic adjustment of pr and pi, significantly enhancing the convergence speed and search accuracy. During the exploration of enhancements to diverse HLO algorithms, HLO has been successfully applied to tackle various academic and practical optimizations.
+
+Scholars have applied HLO to control engineering problems, yielding significant research outcomes. Menhas et al.\cite{bib17} applied HLO to PID parameter optimization in automatic voltage regulator systems, achieving superior results in percentage improvement of transient response indices compared to other heuristic methods. Han et al.\cite{bib18} introduced an intelligent virtual reference feedback tuning (IVRFT) based on HLO for water level control in nuclear power plant steam generators. Peng et al.\cite{bib19} applied HLO to IVRFT for controlling the positive pressure direct-blowing coal pulverizer in coal-fired power plants, obtaining satisfactory response curves. Cheng et al.\cite{bib20,bib21} utilized HLO for model fitting in ultra-supercritical power plants, effectively replacing the nonlinear model of the object with a real-time dynamic linear model, and subsequently, HLO was also applied to power system dispatch. Yao J et al.\cite{bib22} effectively applied the HLO algorithm to the raw material formulation in rotary hearth furnaces (RHF), achieving significant improvements in aspects such as system stability and reduction of operational fluctuations.
+
+Academics have successfully integrated HLO with machine learning for various applications. Bhandari et al.\cite{bib23} combined the HLO algorithm with the context-sensitive energy curve-based three-dimensional Otsu algorithm to develop a high-precision segmentation model. Floria et al.\cite{bib24} employed HLO to train a multilayer perceptron neural network for generating regression models. Huang et al.\cite{bib25} optimized the kernel function parameters of support vector regression (SVR) using HLO, proposing the SVR-HLO algorithm, which was subsequently applied to enhance concrete strength and predict flyrock from mining blasts. Özçelik et al.\cite{bib26} leveraged HLO for feature selection in EEG signals for epilepsy detection, thereby improving early diagnosis. Additionally, Premalatha et al.\cite{bib27} demonstrated that HLO outperformed other algorithms in average fitness across six real-world datasets using a k-nearest neighbor wrapper. He et al.\cite{bib28} proposes an automatically optimized U-Net model (HLO-UNet) leveraging the HumanLearning Optimization (HLO) algorithm , which was applied in the field of placental medical imaging and performed excellently in the segmentation of intact placenta previa.
+
+In the process of human learning, individuals typically draw upon their prior experiences to select actions that offer them the greatest advantage\cite{bib29}. If the result of action turns out to be beneficial to him or her, it’ll be likely that this action will be taken repeatedly, otherwise the possibility of taking this action will decrease or even disappear\cite{bib30}. This phenomenon is recognized as reinforcement learning, wherein individuals endeavor to optimize rewards throughout the learning process. The theoretical basis for reinforcement learning is the behaviorist theory of psychology, which holds that human behavior is shaped by rewards and punishments in the environment. The algorithms of reinforcement learning also mimic the process by which humans learn through trial and error, finding the best action through constant exploration and exploitation. Studies have shown the presence of reinforcement learning signals in areas such as the dopamine neurons\cite{bib31,bib32},cortical\cite{bib33},human striatum\cite{bib34}, confirming that reinforcement learning is inherent in human learning and plays an important role in the human learning process. Reinforcement learning enables individuals to accumulate learning experiences based on interactions with the external environment without instructional information, and thus to continuously adapt their behavior to the environment. The basic Human Learning Optimization algorithm (HLO) simulates a simple human learning mechanism, which does not consider reinforcement learning as a powerful mechanism and its role. To further improve the optimization performance of the algorithm, this paper explores the design of the reinforcement learning operator and proposes a human learning optimization algorithm (HLORL) that introduces reinforcement learning and develops a novel exploratory learning strategy to improve the global search capability of reinforcement learning.
+
+The rest of this paper is organized as follows. Section 2 introduces the relevant theories and the details of the proposed HLORL. Critical parameters that determine the performance of HLORL is studied in section 3. In section 4, we assess the performance of HLORL and compare it with previous HLO variants and other cutting-edge metaheuristics. Finally, conclusions are given in Section 5.
+
+\section{Human Learning Optimization with Reinforcement Learning(HLORL)}\label{sec2}
+
+\subsection{Initialization}
+HLORL uses a binary coding framework in which each bit represents a basic unit of knowledge that needs to be learnt, and a binary bit string of a certain length constitutes all the knowledge components of a complete individual, so the individual in HLORL is represented as Eq. (1):
+\begin{equation}
+ \mathbf{x}_i = [x_{i1}, x_{i2}, \ldots, x_{ij}, \ldots, x_{iM}], \quad x_{ij} \in \{0, 1\}, \quad 1 \leq i \leq N, \ 1 \leq j \leq M
+\end{equation}
+where $xi$ is the $i-th$ individual and $N$ is total number of individuals, and M is the length of binary string. 
+
+After completing the initialization, HLOHR employs the RLO, ILO, individual reinforcement learning operator (IRLO), and SLO to generate novel solutions.
+
+\subsection{Random Learning Operator}
+
+ At the beginning of learning, where high-quality experience is lacking, random learning becomes necessary. This necessity extends to the conclusion of the learning process, as random learning remains essential for expanding knowledge beyond existing experiences. The Random Learning Operator is defined as Eq. (2):
+\begin{equation}
+    x_{ij} = \mathrm{Rand}(0,1) = \begin{cases}
+0, & \text{if } 0 \leq r_1 \leq 0.5 \\
+1, & \text{otherwise}
+\end{cases}
+\end{equation}
+where $r_1$ is a random number from 0 to 1.
+
+\subsection{Individual Imitation Learning Operator}
+During the learning process, human beings remember the optimal knowledge they have learnt in order to use it as a reference for subsequent learning, and individuals can make use of their previous learning experience to avoid making similar mistakes in learning, thus improving the learning efficiency. In order to simulate this learning mechanism, HLOHR establishes the Individual Knowledge Database (IKD). IKD is established by HLOHR to store individual optimal knowledge, as shown in equations (3\&4):
+\begin{equation}
+\mathbf{IKD} = 
+\begin{bmatrix}
+ikd_1 \\
+ikd_2 \\
+\vdots \\
+ikd_i \\
+\vdots \\
+ikd_N
+\end{bmatrix},
+\quad 1 \leq i \leq N
+\tag{3}
+\end{equation}
+
+\begin{equation}
+    \mathrm{ikd}_i = 
+\left[
+\begin{array}{c}
+\mathrm{ikd}_{i,1} \\
+\mathrm{ikd}_{i,2} \\
+\vdots \\
+\mathrm{ikd}_{i,g} \\
+\vdots \\
+\mathrm{ikd}_{i,G}
+\end{array}
+\right]
+=
+\left[
+\begin{array}{ccccccc}
+\mathrm{ik}_{i,1,1} & \mathrm{ik}_{i,1,2} & \cdots & \mathrm{ik}_{i,1,j} & \cdots & \mathrm{ik}_{i,1,M} \\
+\mathrm{ik}_{i,2,1} & \mathrm{ik}_{i,2,2} & \cdots & \mathrm{ik}_{i,2,j} & \cdots & \mathrm{ik}_{i,2,M} \\
+\vdots & \vdots & \ddots & \vdots & \ddots & \vdots \\
+\mathrm{ik}_{i,g,1} & \mathrm{ik}_{i,g,2} & \cdots & \mathrm{ik}_{i,g,j} & \cdots & \mathrm{ik}_{i,g,M} \\
+\vdots & \vdots & \ddots & \vdots & \ddots & \vdots \\
+\mathrm{ik}_{i,G,1} & \mathrm{ik}_{i,G,2} & \cdots & \mathrm{ik}_{i,G,j} & \cdots & \mathrm{ik}_{i,G,M}
+\end{array}
+\right]
+\quad
+\begin{array}{l}
+1 \leq g \leq G \\
+1 \leq j \leq M
+\end{array}
+\tag{4}
+\end{equation}
+where $ikdi$ represents the individual knowledge database of the $i-th$ individual, G denotes the size of $ikdi$, and $ikdig$ stands for the $g-th$ best solution within $ikdi$.
+
+When HLOHR performs the individual learning operator, the specific form of the operation is shown in equation (5):
+\begin{equation}
+    x_{ij} = ik_{igj}
+\tag{5}
+\end{equation}
+
+\subsection{Individual Reinforcement Learning Operator}
+For the last half century, reinforcement learning has been a powerful instrument to describe animals’ way to achieve expected reward and adjust their expectation by the result of their actions\cite{bib35}. Nowadays, many models that belong to reinforcement learning simulate the reinforcement process of human to solve decision problems. This includes the classical reinforcement learning strategy. In the strategy, agent learns by trial and error. Reward is received after an action effect the environment. The policy, which decides the way to choose an action, is adjusted according to the reward. The target of the agent is to maximize the total reward.The fundamental principles of reinforcement learning can be illustrated in Fig.1:
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig1.png}
+    \caption{Diagram of Fundamental Principles of Reinforcement Learning}
+    \label{fig:placeholder}
+\end{figure}
+
+As shown in Fig.1, the process of reinforcement learning involves three key elements: state \textit{S}, action \textit{A}, and reward \textit{R}. During the agent's interaction with the environment, the following sequence of events occurs in each timestep:
+
+Step 1: at timestep \textit{t}, agent observes the environment and gets the information of it, which is called state $S_t$;
+
+Step 2: according to the state $S_t$ and the reinforcement value, agent chooses an action $A_t$ ;
+
+Step 3: affected by action $A_t$, the environment changes to another state $S_{t+1}$;
+
+Step 4: the reward Rt+1 is sent to agent, $t=t+1$;
+
+Step 5: if the timestep t is the terminal, end the procedure; otherwise, go to Step 2.
+
+Sarsa\cite{bib36}is a kind of on-policy TD algorithm. To maximum the total reward, Sarsa records the value of each action under every state by a value function \textit{Q(S,A)}. The value function is reevaluated as Eq. (6):
+\begin{equation}
+    Q(S_t, A_t) = Q(S_t, A_t) + \alpha \left[ R_{t+1} + \gamma \cdot Q(S_{t+1}, A_{t+1}) - Q(S_t, A_t) \right]
+\tag{6}
+\end{equation}
+
+where $\alpha$ is learning rate, 	$\gamma$ is discount rate. The process in the following determines which value function is reevaluated. At timestep \textit{t}, the state of the environment is  $S_t$ and action  $A_t$ is selected. Then the environment transfers into state  $S_{t+1}$ and returns a reward $R_{t+1}$. After that, action  $A_{t+1}$ is selected in the condition of  $S_{t+1}$. To select an action that brings a max reward, optimal policy is defined as Eq. (7):
+\begin{equation}
+    \pi^* = \arg\max_{\pi} Q^\pi(s),\ \forall s \in S
+\tag{7}
+\end{equation}
+where $\pi$ is the policy of state S, $\pi^*$is the optimal policy of state $S$.
+
+To combine HLO with reinforcement learning, the counterpart of some concepts in Sarsa, including action, state and reward, should be mapped to the concepts in HLORL. In HLORL, the information of state is represented using binary encoding, which is either 0 or 1. For each state, there are 2 actions that are available: assigning a bit to 0 or 1. The iterative state transition process and the definition of Q-values in HLO are illustrated in Fig.2.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig2.png}
+    \caption{HLORL Reinforcement Learning State Transition Diagram}
+    \label{fig:placeholder}
+\end{figure}
+
+To sum up, the $Q-table$ consists of four $Q-values$. For the whole population, a $Q-value$ database (QD) as shown in Eq. (8) is required.
+
+\begin{equation}
+    QD = 
+\begin{bmatrix}
+qd_1 \\
+qd_2 \\
+\vdots \\
+qd_i \\
+\vdots \\
+qd_N
+\end{bmatrix}
+=
+\begin{bmatrix}
+q_{11} & q_{12} & \cdots & q_{1j} & \cdots & q_{1M} \\
+q_{21} & q_{22} & \cdots & q_{2j} & \cdots & q_{2M} \\
+\vdots & \vdots & \ddots & \vdots & \ddots & \vdots \\
+q_{i1} & q_{i2} & \cdots & q_{ij} & \cdots & q_{iM} \\
+\vdots & \vdots & \ddots & \vdots & \ddots & \vdots \\
+q_{N1} & q_{N2} & \cdots & q_{Nj} & \cdots & q_{NM}
+\end{bmatrix}
+\tag{8}
+\end{equation}
+
+where $q_{ij}$ is the $Q-table$ of the $j-th$ bit of the $i-th$ individual. $Q-table$, $q_{ij}$ is defined as Eq. (9):
+\begin{equation}
+    q_{ij} = 
+\begin{bmatrix}
+q_{ij}(0,0) & q_{ij}(0,1) \\
+q_{ij}(1,0) & q_{ij}(1,1)
+\end{bmatrix}
+\tag{9}
+\end{equation}
+
+IRLO is based on the information of $QD$. For example, if the date of $x_{ij}$ is \textit{s}, either 0 or 1, IRLO would update $x_{ij}$ according to the relationship of size between $q_{ij}(s,0)$ and $q_{ij}(s,1)$. IRLO is defined as Eq. (10):
+\begin{equation}
+    x_{ij} = \mathrm{IRLO}(0,1) =
+\begin{cases}
+1 & \text{if } q_{ij}(s,1) > q_{ij}(s,0) \\
+0 & \text{if } q_{ij}(s,1) < q_{ij}(s,0) \\
+\mathrm{Rand}(0,1) & \text{if } q_{ij}(s,1) = q_{ij}(s,0)
+\end{cases}
+\tag{10}
+\end{equation}
+where IRLO0,1 is the Reinforcement learning operator. If $q_{ij}(s,1)$ is greater than $q_{ij}(s,0)$, it means that the value of setting $x_{ij}$ to 1 is greater than the one of setting $x_{ij}$ to 0, so $x_{ij}$ is set to 1, vice versa. If the two $Q-values$ are the same, $x_{ij}$ is randomly set to 0 or 1 as RLO. The update of $q_{ij}(s,a)$ is presented in Eq. (11):
+\begin{equation}
+    q_{ij}^t(s,a) = q_{ij}^{t-1}(s,a) + \alpha \left[ r + \gamma \cdot q_{ij}^{t-1}(s',a') - q_{ij}^{t-1}(s,a) \right]
+\tag{11}
+\end{equation}
+where \textit{t} is the current generation, $q_{ij}^t(s,a)$ is the $Q-Value$ of action \textit{a} under state \textit{s} in generation \textit{t}, $q_{ij}^{t-1}(s',a')$ is the $Q-Value$ of action $a'$ under state $s'$ in generation \textit{(t-1)}. $\alpha$ is learning rate, $\gamma$ is discount rate, $\gamma$ is the reward of choosing action \textit{a} under the condition of state \textit{s} and transferring it into state $s'$. Reward \textit{r} is based on the fitness change of the individual as Eq. (12):
+\begin{equation}
+    r =
+\begin{cases}
+1 & \text{if } \left( f(x_i^t) < f(x_i^{t-1}) \right) \\
+0 & \text{if } \left( f(x_i^t) = f(x_i^{t-1}) \right) \\
+-1 & \text{if } \left( f(x_i^t) > f(x_i^{t-1}) \right)
+\end{cases}
+\tag{12}
+\end{equation}
+
+where $f(x_i^t)$ and $f(x_i^{t-1})$ are the fitness of the \textit{i-th} individual of generation \textit{t} and \textit{(t-1)} respectively.
+
+\subsection{Social learning operator}
+As social animals, humans share knowledge in society. In contrast to individual knowledge, social knowledge comes from the top individuals of society, therefore, social learning is more efficient than individual learning.\cite{bib37} Simulating social learning, HLOHR builds a Social Knowledge Database (SKD) for storing the global optimal knowledge obtained by the group during the learning process, as shown in Eq. (13):
+\begin{equation}
+    SKD = 
+\begin{bmatrix}
+skd_1 \\
+skd_2 \\
+\vdots \\
+skd_q \\
+\vdots \\
+skd_L
+\end{bmatrix}
+=
+\begin{bmatrix}
+sk_{11} & sk_{12} & \dots & sk_{1j} & \dots & sk_{1M} \\
+sk_{21} & sk_{22} & \dots & sk_{2j} & \dots & sk_{2M} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+sk_{h1} & sk_{h2} & \dots & sk_{hj} & \dots & sk_{hM} \\
+\vdots & \vdots & & \vdots & & \vdots \\
+sk_{H1} & sk_{H2} & \dots & sk_{Hj} & \dots & sk_{HM}
+\end{bmatrix}, \ 1 \leq h \leq H, 1 \leq j \leq M
+\label{eq:skd_matrix}
+\tag{13}
+\end{equation}
+
+where \textit{H} is the size of the SKD and $skd_{h}$ is the \textit{h-th} social knowledge in the SKD.
+
+Based on the knowledge in SKD knowledge in SKD, HLOHR performs the social learning operator in Eq. (14) to directly replicate the randomly selected socially optimal solution:
+\begin{equation}
+    x_{ij} = sk_j
+\tag{14}
+\end{equation}
+
+\subsection{Updating of the IKD,QD and SKD}
+After all individuals in HLOHR complete learning through the four aforementioned learning operators and generate a new population, HLOHR calculates the fitness values of the new solutions using the fitness function. This process updates IKD, QD, and SKD to facilitate subsequent searches. This is akin to humans evaluating the outcomes of their new practices, summarizing, and updating their experiences to enhance future learning.
+
+For IKD, if the fitness value of a new solution surpasses that of the worst solution in IKD or if the number of stored solutions in IKD is less than a predefined value, the new solution is retained in IKD; otherwise, it is discarded. The update method for SKD is similar to that of IKD, but each generation, SKD only updates the single best solution to maintain population diversity. QD is updated based on the fitness values of consecutive generations using equations (11\&\&12).
+
+\subsection{Implementation of HLORL}
+To sum up, HLORL select one of the four operators as mentioned above by a random number as Eq. (15) shows:
+\begin{equation}
+    x_{ij} =
+\begin{cases}
+\text{Rand}(0,1) & 0 \leq r \leq pr \\
+ik_{ij} & pr < r \leq pi \\
+\text{IRLO}(0,1) & pi < r \leq ps \\
+sk_j & ps < r \leq 1
+\end{cases}
+\label{eq:xij_piecewise}
+\tag{15}
+\end{equation}
+
+where \textit{r} is a random number between 0 and 1. \textit{pr, (pi-pr), (ps-pi), (1-ps)} are the probability of selecting RLO, ILO, IRLO and SLO respectively. The pseudocode of HLORL can be illustrated by Algorithm 1.
+
+
+\begin{longtable}{|p{1.2em} p{\dimexpr\textwidth-2.5em-4\tabcolsep-2\arrayrulewidth}|}
+\hline 
+\multicolumn{2}{|c|}{\textbf{Algorithm 1. Pseudocode of the HLORL}} \\
+\hline
+\multicolumn{2}{|l|}{\textbf{Require:} $pr, pi, ps$ \quad // the control parameters} \\
+\multicolumn{2}{|l|}{\textbf{Require:} $iter_{\max}$ \quad // the max generation number} \\
+\multicolumn{2}{|l|}{\textbf{Require:} $N$ \quad // the population} \\
+\multicolumn{2}{|l|}{\textbf{Require:} $M$ \quad // the dimension of solutions} \\ 
+\hline
+\endfirsthead
+
+\hline
+\multicolumn{2}{|c|}{\textbf{Algorithm 1. Pseudocode of the HLORL}} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+1: & // Initialize \\
+2: & initialize the population $X$ \\
+3: & Calculate the fitness function: $f(X)$ \\
+4: & Generate initial $IKD$, $SKD$ and $QD$ \\
+5: & // main loop \\
+6: & While condition on the computational budget and stop criterion \\
+7: & \quad for $i=1$ to $N$ do \\
+8: & \qquad for $j=1$ to $M$ do \\
+9: & \qquad\quad if $(r>0$ and $r \leq pr)$ \\
+10: & \qquad\qquad generate $x_{ij}$ as Eq. (2) \\
+11: & \qquad\quad else if $(r>pr$ and $r \leq pi)$ \\
+12: & \qquad\qquad generate $x_{ij}$ as Eq. (5) \\
+13: & \qquad\quad else if $(r>pi$ and $r \leq ps)$ \\
+14: & \qquad\qquad generate $x_{ij}$ as Eq. (10) \\
+15: & \qquad\quad else \\
+16: & \qquad\qquad generate $x_{ij}$ as Eq. (14) \\
+17: & \qquad\quad end if \\
+18: & \qquad end for \\
+19: & \quad end for \\
+20: & Calculate the fitness function: $f(X)$ \\
+21: & Update IKD, SKD and QD \\
+22: & end while \\ 
+\hline 
+\end{longtable}
+
+\section{Parameter study and analysis of HLORL }\label{sec3}
+
+\subsection{setup}\label{subsec2}
+
+The setup of the parameters of HLORL has a crucial effect on the performance of the algorithm. Therefore, to efficiently enhance the overall performance of the algorithm, a parameter study was performed in this section to analyze and chose optimal values. There are two parameters i.e. pi and ps that affect the efficiency of the reinforcement learning operator, of which selected values are listed in Table 1. Two functions, i.e. F2 and F14, chosen from the CEC14 benchmark functions\cite{bib38} were adopted for testing and analysis. The operating parameters, including coding length (CL), run times (RT), population size (PS), maximal generation number (MGN) and parameter \textit{pr}, are given in Table 2.
+
+\setcounter{table}{0}
+\begin{table}[htbp]
+\centering
+\caption{The selected parameters $p_i$ and $p_s$}
+\label{tab:parameters}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+\textbf{Parameters} & \multicolumn{7}{c|}{\textbf{Factor level}} \\
+\hhline{~-------} % 第1列不画横线，从第2列开始画7列的横线
+ & level 1 & level 2 & level 3 & level 4 & level 5 & level 6 & level 7 \\
+\hline
+$p_i$ & 0.75 & 0.78 & 0.80 & 0.82 & 0.83 & 0.85 & 0.87 \\
+\hline
+$p_s$ & 0.83 & 0.85 & 0.86 & 0.88 & 0.90 & 0.92 & 0.95 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{The selected parameters $p_i$ and $p_s$}
+\label{tab:parameters}
+\begin{tabular}{lccccccc}
+\hline
+Parameters & \multicolumn{7}{c}{Factor level} \\
+\cline{2-8}
+           & level 1 & level 2 & level 3 & level 4 & level 5 & level 6 & level 7 \\
+\hline
+$p_i$      & 0.75    & 0.78    & 0.80    & 0.82    & 0.83    & 0.85    & 0.87    \\
+$p_s$      & 0.83    & 0.85    & 0.86    & 0.88    & 0.90    & 0.92    & 0.95    \\
+\hline
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering
+\caption{The operating parameters of HLORL}
+\label{tab:operating_parameters}
+\begin{tabular}{lcc}
+\toprule
+Parameters & \multicolumn{2}{c}{Dimension of Solutions} \\
+\cmidrule(lr){2-3}
+           & 10-Dimensional & 30-Dimensional \\
+\midrule
+CL         & 30             & 30            \\
+RT         & 100            & 100           \\
+PS         & 50             & 100           \\
+MGN        & 3000           & 6000          \\
+pr         & 5/M$^*$        & 5/M$^*$       \\
+\bottomrule
+\end{tabular}
+\footnotetext[1]{M is the dimension of solutions}
+\end{table}
+\subsection{Parametric Analysis of \textit{pi }and \textit{ps} }\label{subsec2}
+In Table 1, seven choices of two parameters that affect the algorithm are listed. In order to select the optimal parameter combination efficiently, quickly and scientifically, the orthogonal test method[39] is used here, and a part of representative level combination is selected for the test. The orthogonal table of the parameter combination designed for the test and the mean value (Mean) of the optimization results over 100 runs and its ranking results are shown in Table 3 where best numbers are in bold.
+\begin{sidewaystable}
+\centering
+\caption{The results of the parameter study}
+\label{tab:param_study}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc|cccccccc|c@{}}
+\toprule
+Trail & $p_i$ & $p_s$ &
+\multicolumn{2}{c}{10D-F2} &
+\multicolumn{2}{c}{30D-F2} &
+\multicolumn{2}{c}{10D-F14} &
+\multicolumn{2}{c|}{30D-F14} &
+Rank \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(lr){10-11}
+& & & Mean & Rank & Mean & Rank & Mean & Rank & Mean & Rank & \\
+\midrule
+1  & 0.75 & 0.83 & 1.07E+06 & 27 & 2.15E+08 & 34 & 7.87E-02 & 38 & 3.97E-01 & 42 & 38 \\
+2  & 0.75 & 0.85 & 7.30E+05 & 16 & 1.77E+08 & 29 & 6.51E-02 & 26 & 3.76E-01 & 41 & 33 \\
+3  & 0.75 & 0.86 & 5.87E+05 & 14 & 8.73E+07 & 19 & 7.15E-02 & 33 & 4.22E-01 & 43 & 30 \\
+4  & 0.75 & 0.88 & 2.39E+05 & 5  & 6.23E+07 & 13 & 6.28E-02 & 23 & 3.27E-01 & 29 & 17 \\
+5  & 0.75 & 0.90 & 6.53E+04 & 2  & 3.82E+07 & 6  & 6.91E-02 & 31 & 3.74E-01 & 40 & 20 \\
+6  & 0.75 & 0.92 & 9.91E+04 & 3  & 5.97E+07 & 12 & 7.15E-02 & 32 & 2.82E-01 & 19 & 14 \\
+7  & 0.75 & 0.95 & 1.13E+05 & 4  & 3.24E+07 & 3  & 9.37E-02 & 41 & 2.85E-01 & 21 & 16 \\
+8  & 0.78 & 0.83 & 2.45E+06 & 31 & 3.95E+08 & 42 & 7.33E-02 & 34 & 3.31E-01 & 32 & 37 \\
+9  & 0.78 & 0.85 & 1.73E+06 & 29 & 1.71E+08 & 28 & 4.90E-02 & 10 & 2.88E-01 & 22 & 25 \\
+10 & 0.78 & 0.86 & 3.02E+06 & 34 & 1.83E+08 & 30 & 5.40E-02 & 15 & 3.30E-01 & 31 & 31 \\
+11 & 0.78 & 0.88 & 8.97E+05 & 22 & 1.17E+08 & 23 & 4.60E-02 & 5  & 3.17E-01 & 28 & 20 \\
+12 & 0.78 & 0.90 & 5.58E+05 & 13 & 7.19E+07 & 16 & 4.61E-02 & 6  & 2.69E-01 & 16 & 8  \\
+13 & 0.78 & 0.92 & 5.27E+05 & 11 & 3.52E+07 & 5  & 5.07E-02 & 13 & 2.72E-01 & 17 & 4  \\
+14 & 0.78 & 0.95 & 3.19E+05 & 6  & 2.63E+07 & 1  & 7.34E-02 & 35 & 1.91E-01 & 7  & 6  \\
+15 & 0.80 & 0.83 & 4.78E+06 & 39 & 3.36E+08 & 41 & 8.90E-02 & 40 & 3.51E-01 & 36 & 41 \\
+16 & 0.80 & 0.85 & 3.81E+06 & 36 & 2.61E+08 & 37 & 6.91E-02 & 30 & 3.01E-01 & 24 & 34 \\
+17 & 0.80 & 0.86 & 3.00E+06 & 33 & 2.07E+08 & 33 & 4.57E-02 & 4  & 3.06E-01 & 26 & 27 \\
+18 & 0.80 & 0.88 & 9.06E+05 & 24 & 1.39E+08 & 26 & 4.54E-02 & 3  & 3.11E-01 & 27 & 23 \\
+19 & 0.80 & 0.90 & 7.37E+05 & 18 & 7.46E+07 & 17 & 4.49E-02 & 2  & 2.34E-01 & 13 & 7  \\
+20 & 0.80 & 0.92 & 4.88E+04 & 1  & 3.19E+07 & 2  & 4.46E-02 & 1  & 1.83E-01 & 4  & 1  \\
+21 & 0.80 & 0.95 & 3.96E+05 & 8  & 3.44E+07 & 4  & 4.62E-02 & 8  & 1.83E-01 & 3  & 2  \\
+22 & 0.82 & 0.83 & 1.32E+07 & 43 & 5.96E+08 & 43 & 1.38E-01 & 43 & 3.49E-01 & 35 & 43 \\
+23 & 0.82 & 0.85 & 3.86E+06 & 37 & 2.71E+08 & 38 & 6.68E-02 & 28 & 3.67E-01 & 39 & 38 \\
+24 & 0.82 & 0.86 & 3.28E+06 & 35 & 2.50E+08 & 36 & 5.49E-02 & 17 & 3.01E-01 & 23 & 32 \\
+25 & 0.82 & 0.88 & 1.03E+06 & 26 & 1.51E+08 & 27 & 5.52E-02 & 18 & 3.37E-01 & 33 & 29 \\
+26 & 0.82 & 0.90 & 8.79E+05 & 21 & 8.85E+07 & 21 & 4.62E-02 & 7  & 2.82E-01 & 20 & 15 \\
+27 & 0.82 & 0.92 & 9.07E+05 & 25 & 7.12E+07 & 15 & 4.95E-02 & 12 & 2.32E-01 & 12 & 13 \\
+28 & 0.82 & 0.95 & 3.44E+05 & 7  & 5.33E+07 & 10 & 6.87E-02 & 29 & 1.91E-01 & 6  & 11 \\
+29 & 0.83 & 0.85 & 7.16E+06 & 41 & 2.77E+08 & 39 & 8.16E-02 & 39 & 3.48E-01 & 34 & 40 \\
+30 & 0.83 & 0.86 & 2.73E+06 & 32 & 2.41E+08 & 35 & 6.50E-02 & 24 & 3.63E-01 & 37 & 35 \\
+31 & 0.83 & 0.88 & 8.77E+05 & 20 & 1.23E+08 & 24 & 4.93E-02 & 11 & 2.79E-01 & 18 & 19 \\
+32 & 0.83 & 0.90 & 4.57E+05 & 9  & 8.43E+07 & 18 & 4.67E-02 & 9  & 2.27E-01 & 11 & 5  \\
+33 & 0.83 & 0.92 & 7.35E+05 & 17 & 5.14E+07 & 8  & 5.41E-02 & 16 & 2.21E-01 & 10 & 8  \\
+34 & 0.83 & 0.95 & 5.35E+05 & 12 & 4.21E+07 & 7  & 6.50E-02 & 25 & 1.82E-01 & 2  & 3  \\
+35 & 0.85 & 0.86 & 1.01E+07 & 42 & 3.11E+08 & 40 & 9.75E-02 & 42 & 3.67E-01 & 38 & 42 \\
+36 & 0.85 & 0.88 & 4.36E+06 & 38 & 2.05E+08 & 32 & 5.39E-02 & 14 & 2.55E-01 & 15 & 28 \\
+37 & 0.85 & 0.90 & 8.40E+05 & 19 & 9.42E+07 & 22 & 5.61E-02 & 20 & 3.05E-01 & 25 & 24 \\
+38 & 0.85 & 0.92 & 7.10E+05 & 15 & 7.06E+07 & 14 & 5.54E-02 & 19 & 2.03E-01 & 8  & 12 \\
+39 & 0.85 & 0.95 & 4.84E+05 & 10 & 5.19E+07 & 9  & 6.62E-02 & 27 & 1.89E-01 & 5  & 8  \\
+40 & 0.87 & 0.88 & 5.85E+06 & 40 & 2.03E+08 & 31 & 7.75E-02 & 36 & 3.29E-01 & 30 & 36 \\
+41 & 0.87 & 0.90 & 1.82E+06 & 30 & 1.24E+08 & 25 & 5.72E-02 & 21 & 2.45E-01 & 14 & 26 \\
+42 & 0.87 & 0.92 & 1.10E+06 & 28 & 8.75E+07 & 20 & 5.93E-02 & 22 & 2.12E-01 & 9  & 22 \\
+43 & 0.87 & 0.95 & 9.03E+05 & 23 & 5.52E+07 & 11 & 7.79E-02 & 37 & 1.77E-01 & 1  & 18 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\raggedright
+\footnotesize Note: Lower rank indicates better performance.
+\end{sidewaystable}
+
+As mentioned above, the control parameters \textit{pi} and \textit{ps} are sensitive to the problems and they also interact with each other, and therefore it is more important to choose a set of reasonable parameters so that the HLORL can exploit the learning ability of the developed IRLO sufficiently while maintain the learning ability of ILO and SLO effectively. Table 3 clearly shows that HLORL achieves the best results for low-dimensional and high-dimensional of unimodal and multimodal functions when \textit{pi} and\textit{ ps }are set to 0.80 and 0.92, respectively. Hence this combination is chosen as the default values in this work. 
+
+Taking other combinations into consideration, further mechanism can be inferred. As the probability of executing IRLO, (\textit{ps-pi}) should be controlled in a proper range to make full use of IRLO. The table shows that when \textit{pi} is in the range between 0.78 and 0.83 and \textit{ps} is in the range between 0.90 and 0.95, the performance of HLORL is better.
+
+(1-ps) is the probability of executing SLO. Keeping \textit{pi} unchanged and increasing \textit{ps} from 0.83 to 0.95, the performance of HLORL would be improved at first and later it would get worse. It indicates that SLO plays an important role of sharing the best information of the whole population, however, improperly increasing the probability of executing SLO would also resist the performance of HLORL.
+
+
+\section{Experimental results and discussions }\label{sec4}
+
+To evaluate the performance, the proposed HLORL, as well as six recent algorithms, including   HLOCC\cite{bib12}, DEHLO\cite{bib16}, BBRO\cite{bib40}, TNBDE\cite{bib41}, BRPSO\cite{bib42}, RWLLEA\cite{bib43} and MBGOA\cite{bib44} were applied to the solving CEC14 and CEC17 benchmark functions\cite{bib45}. For a fair comparison, the parameter settings of all the compared algorithms use the recommended values, which are given in Table 4. All algorithms are implemented in Java encoding within IntelliJ IDEA platform using a PC with AMD Ryzen 7 1700 Eight-Core Processor @3.2 GHz, 32 GB RAMs and 64-bit Windows 10 operating system.
+Equations in \LaTeX\ can either be inline or on-a-line by itself (``display equations''). For
+inline equations use the \verb+$...$+ commands. E.g.: The equation
+$H\psi = E \psi$ is written via the command \verb+$H \psi = E \psi$+.
+
+For display equations (with auto generated equation numbers)
+one can use the equation or align environments:
+\begin{equation}
+\|\tilde{X}(k)\|^2 \leq\frac{\sum\limits_{i=1}^{p}\left\|\tilde{Y}_i(k)\right\|^2+\sum\limits_{j=1}^{q}\left\|\tilde{Z}_j(k)\right\|^2 }{p+q}.\label{eq1}
+\end{equation}
+where,
+\begin{align}
+D_\mu &=  \partial_\mu - ig \frac{\lambda^a}{2} A^a_\mu \nonumber \\
+F^a_{\mu\nu} &= \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + g f^{abc} A^b_\mu A^a_\nu \label{eq2}
+\end{align}
+Notice the use of \verb+\nonumber+ in the align environment at the end
+of each line, except the last, so as not to produce equation numbers on
+lines where no equation numbers are required. The \verb+\label{}+ command
+should only be used at the last line of an align environment where
+\verb+\nonumber+ is not used.
+\begin{equation}
+Y_\infty = \left( \frac{m}{\textrm{GeV}} \right)^{-3}
+    \left[ 1 + \frac{3 \ln(m/\textrm{GeV})}{15}
+    + \frac{\ln(c_2/5)}{15} \right]
+\end{equation}
+The class file also supports the use of \verb+\mathbb{}+, \verb+\mathscr{}+ and
+\verb+\mathcal{}+ commands. As such \verb+\mathbb{R}+, \verb+\mathscr{R}+
+and \verb+\mathcal{R}+ produces $\mathbb{R}$, $\mathscr{R}$ and $\mathcal{R}$
+respectively (refer Subsubsection~\ref{subsubsec2}).
+
+\section{Tables}\label{sec5}
+
+Tables can be inserted via the normal table and tabular environment. To put
+footnotes inside tables you should use \verb+\footnotetext[]{...}+ tag.
+The footnote appears just below the table itself (refer Tables~\ref{tab1} and \ref{tab2}). 
+For the corresponding footnotemark use \verb+\footnotemark[...]+
+
+\begin{table}[h]
+\caption{Caption text}\label{tab1}%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Column 1 & Column 2  & Column 3 & Column 4\\
+\midrule
+row 1    & data 1   & data 2  & data 3  \\
+row 2    & data 4   & data 5\footnotemark[1]  & data 6  \\
+row 3    & data 7   & data 8  & data 9\footnotemark[2]  \\
+\botrule
+\end{tabular}
+\footnotetext{Source: This is an example of table footnote. This is an example of table footnote.}
+\footnotetext[1]{Example for a first table footnote. This is an example of table footnote.}
+\footnotetext[2]{Example for a second table footnote. This is an example of table footnote.}
+\end{table}
+
+\noindent
+The input format for the above table is as follows:
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{verbatim}
+\begin{table}[<placement-specifier>]
+\caption{<table-caption>}\label{<table-label>}%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Column 1 & Column 2 & Column 3 & Column 4\\
+\midrule
+row 1 & data 1 & data 2	 & data 3 \\
+row 2 & data 4 & data 5\footnotemark[1] & data 6 \\
+row 3 & data 7 & data 8	 & data 9\footnotemark[2]\\
+\botrule
+\end{tabular}
+\footnotetext{Source: This is an example of table footnote. 
+This is an example of table footnote.}
+\footnotetext[1]{Example for a first table footnote.
+This is an example of table footnote.}
+\footnotetext[2]{Example for a second table footnote. 
+This is an example of table footnote.}
+\end{table}
+\end{verbatim}
+\bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+\begin{table}[h]
+\caption{Example of a lengthy table which is set to full textwidth}\label{tab2}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
+\toprule%
+& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]} & \multicolumn{3}{@{}c@{}}{Element 2\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
+Project & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
+\midrule
+Element 3  & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$\\
+Element 4  & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$\\
+\botrule
+\end{tabular*}
+\footnotetext{Note: This is an example of table footnote. This is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
+\footnotetext[1]{Example for a first table footnote.}
+\footnotetext[2]{Example for a second table footnote.}
+\end{table}
+
+In case of double column layout, tables which do not fit in single column width should be set to full text width. For this, you need to use \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ instead of \verb+\begin{table}+ \verb+...+ \verb+\end{table}+ environment. Lengthy tables which do not fit in textwidth should be set as rotated table. For this, you need to use \verb+\begin{sidewaystable}+ \verb+...+ \verb+\end{sidewaystable}+ instead of \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ environment. This environment puts tables rotated to single column width. For tables rotated to double column width, use \verb+\begin{sidewaystable*}+ \verb+...+ \verb+\end{sidewaystable*}+.
+
+\begin{sidewaystable}
+\caption{Tables which are too long to fit, should be written using the ``sidewaystable'' environment as shown here}\label{tab3}
+\begin{tabular*}{\textheight}{@{\extracolsep\fill}lcccccc}
+\toprule%
+& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]}& \multicolumn{3}{@{}c@{}}{Element\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
+Projectile & Energy	& $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
+\midrule
+Element 3 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
+Element 4 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
+Element 5 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
+Element 6 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
+\botrule
+\end{tabular*}
+\footnotetext{Note: This is an example of table footnote this is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
+\footnotetext[1]{This is an example of table footnote.}
+\end{sidewaystable}
+
+\section{Figures}\label{sec6}
+
+As per the \LaTeX\ standards you need to use eps images for \LaTeX\ compilation and \verb+pdf/jpg/png+ images for \verb+PDFLaTeX+ compilation. This is one of the major difference between \LaTeX\ and \verb+PDFLaTeX+. Each image should be from a single input .eps/vector image file. Avoid using subfigures. The command for inserting images for \LaTeX\ and \verb+PDFLaTeX+ can be generalized. The package used to insert images in \verb+LaTeX/PDFLaTeX+ is the graphicx package. Figures can be inserted via the normal figure environment as shown in the below example:
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{verbatim}
+\begin{figure}[<placement-specifier>]
+\centering
+\includegraphics{<eps-file>}
+\caption{<figure-caption>}\label{<figure-label>}
+\end{figure}
+\end{verbatim}
+\bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{fig.eps}
+\caption{This is a widefig. This is an example of long caption this is an example of long caption  this is an example of long caption this is an example of long caption}\label{fig1}
+\end{figure}
+
+In case of double column layout, the above format puts figure captions/images to single column width. To get spanned images, we need to provide \verb+\begin{figure*}+ \verb+...+ \verb+\end{figure*}+.
+
+For sample purpose, we have included the width of images in the optional argument of \verb+\includegraphics+ tag. Please ignore this. 
+
+\section{Algorithms, Program codes and Listings}\label{sec7}
+
+Packages \verb+algorithm+, \verb+algorithmicx+ and \verb+algpseudocode+ are used for setting algorithms in \LaTeX\ using the format:
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{verbatim}
+\begin{algorithm}
+\caption{<alg-caption>}\label{<alg-label>}
+\begin{algorithmic}[1]
+. . .
+\end{algorithmic}
+\end{algorithm}
+\end{verbatim}
+\bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+You may refer above listed package documentations for more details before setting \verb+algorithm+ environment. For program codes, the ``verbatim'' package is required and the command to be used is \verb+\begin{verbatim}+ \verb+...+ \verb+\end{verbatim}+. 
+
+Similarly, for \verb+listings+, use the \verb+listings+ package. \verb+\begin{lstlisting}+ \verb+...+ \verb+\end{lstlisting}+ is used to set environments similar to \verb+verbatim+ environment. Refer to the \verb+lstlisting+ package documentation for more details.
+
+A fast exponentiation procedure:
+
+\lstset{texcl=true,basicstyle=\small\sf,commentstyle=\small\rm,mathescape=true,escapeinside={(*}{*)}}
+\begin{lstlisting}
+begin
+  for $i:=1$ to $10$ step $1$ do
+      expt($2,i$);  
+      newline() od                (*\textrm{Comments will be set flush to the right margin}*)
+where
+proc expt($x,n$) $\equiv$
+  $z:=1$;
+  do if $n=0$ then exit fi;
+     do if odd($n$) then exit fi;                 
+        comment: (*\textrm{This is a comment statement;}*)
+        $n:=n/2$; $x:=x*x$ od;
+     { $n>0$ };
+     $n:=n-1$; $z:=z*x$ od;
+  print($z$). 
+end
+\end{lstlisting}
+
+\begin{algorithm}
+\caption{Calculate $y = x^n$}\label{algo1}
+\begin{algorithmic}[1]
+\Require $n \geq 0 \vee x \neq 0$
+\Ensure $y = x^n$ 
+\State $y \Leftarrow 1$
+\If{$n < 0$}\label{algln2}
+        \State $X \Leftarrow 1 / x$
+        \State $N \Leftarrow -n$
+\Else
+        \State $X \Leftarrow x$
+        \State $N \Leftarrow n$
+\EndIf
+\While{$N \neq 0$}
+        \If{$N$ is even}
+            \State $X \Leftarrow X \times X$
+            \State $N \Leftarrow N / 2$
+        \Else[$N$ is odd]
+            \State $y \Leftarrow y \times X$
+            \State $N \Leftarrow N - 1$
+        \EndIf
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{minipage}{\hsize}%
+\lstset{frame=single,framexleftmargin=-1pt,framexrightmargin=-17pt,framesep=12pt,linewidth=0.98\textwidth,language=pascal}% Set your language (you can change the language for each code-block optionally)
+%%% Start your code-block
+\begin{lstlisting}
+for i:=maxint to 0 do
+begin
+{ do nothing }
+end;
+Write('Case insensitive ');
+Write('Pascal keywords.');
+\end{lstlisting}
+\end{minipage}
+
+\section{Cross referencing}\label{sec8}
+
+Environments such as figure, table, equation and align can have a label
+declared via the \verb+\label{#label}+ command. For figures and table
+environments use the \verb+\label{}+ command inside or just
+below the \verb+\caption{}+ command. You can then use the
+\verb+\ref{#label}+ command to cross-reference them. As an example, consider
+the label declared for Figure~\ref{fig1} which is
+\verb+\label{fig1}+. To cross-reference it, use the command 
+\verb+Figure \ref{fig1}+, for which it comes up as
+``Figure~\ref{fig1}''. 
+
+To reference line numbers in an algorithm, consider the label declared for the line number 2 of Algorithm~\ref{algo1} is \verb+\label{algln2}+. To cross-reference it, use the command \verb+\ref{algln2}+ for which it comes up as line~\ref{algln2} of Algorithm~\ref{algo1}.
+
+\subsection{Details on reference citations}\label{subsec7}
+
+Standard \LaTeX\ permits only numerical citations. To support both numerical and author-year citations this template uses \verb+natbib+ \LaTeX\ package. For style guidance please refer to the template user manual.
+
+Here is an example for \verb+\cite{...}+: \cite{bib1}. Another example for \verb+\citep{...}+: \citep{bib2}. For author-year citation mode, \verb+\cite{...}+ prints Jones et al. (1990) and \verb+\citep{...}+ prints (Jones et al., 1990).
+
+All cited bib entries are printed at the end of this article: \cite{bib3}, \cite{bib4}, \cite{bib5}, \cite{bib6}, \cite{bib7}, \cite{bib8}, \cite{bib9}, \cite{bib10}, \cite{bib11}, \cite{bib12} and \cite{bib13}.
+
+\section{Examples for theorem like environments}\label{sec10}
+
+For theorem like environments, we require \verb+amsthm+ package. There are three types of predefined theorem styles exists---\verb+thmstyleone+, \verb+thmstyletwo+ and \verb+thmstylethree+ 
+
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+\bigskip
+\begin{tabular}{|l|p{19pc}|}
+\hline
+\verb+thmstyleone+ & Numbered, theorem head in bold font and theorem text in italic style \\\hline
+\verb+thmstyletwo+ & Numbered, theorem head in roman font and theorem text in italic style \\\hline
+\verb+thmstylethree+ & Numbered, theorem head in bold font and theorem text in roman style \\\hline
+\end{tabular}
+\bigskip
+%%=============================================%%
+%% For presentation purpose, we have included  %%
+%% \bigskip command. Please ignore this.       %%
+%%=============================================%%
+
+For mathematics journals, theorem styles can be included as shown in the following examples:
+
+\begin{theorem}[Theorem subhead]\label{thm1}
+Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
+Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
+Example theorem text. 
+\end{theorem}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{proposition}
+Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
+Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
+\end{proposition}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{example}
+Phasellus adipiscing semper elit. Proin fermentum massa
+ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
+\end{example}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{remark}
+Phasellus adipiscing semper elit. Proin fermentum massa
+ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
+at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
+\end{remark}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{definition}[Definition sub head]
+Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. 
+\end{definition}
+
+Additionally a predefined ``proof'' environment is available: \verb+\begin{proof}+ \verb+...+ \verb+\end{proof}+. This prints a ``Proof'' head in italic font style and the ``body text'' in roman font style with an open square at the end of each proof environment. 
+
+\begin{proof}
+Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
+\end{proof}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+
+\begin{proof}[Proof of Theorem~{\upshape\ref{thm1}}]
+Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
+\end{proof}
+
+\noindent
+For a quote environment, use \verb+\begin{quote}...\end{quote}+
+\begin{quote}
+Quoted text example. Aliquam porttitor quam a lacus. Praesent vel arcu ut tortor cursus volutpat. In vitae pede quis diam bibendum placerat. Fusce elementum
+convallis neque. Sed dolor orci, scelerisque ac, dapibus nec, ultricies ut, mi. Duis nec dui quis leo sagittis commodo.
+\end{quote}
+
+Sample body text. Sample body text. Sample body text. Sample body text. Sample body text (refer Figure~\ref{fig1}). Sample body text. Sample body text. Sample body text (refer Table~\ref{tab3}). 
+
+\section{Methods}\label{sec11}
+
+Topical subheadings are allowed. Authors must ensure that their Methods section includes adequate experimental and characterization data necessary for others in the field to reproduce their work. Authors are encouraged to include RIIDs where appropriate. 
+
+\textbf{Ethical approval declarations} (only required where applicable) Any article reporting experiment/s carried out on (i)~live vertebrate (or higher invertebrates), (ii)~humans or (iii)~human samples must include an unambiguous statement within the methods section that meets the following requirements: 
+
+\begin{enumerate}[1.]
+\item Approval: a statement which confirms that all experimental protocols were approved by a named institutional and/or licensing committee. Please identify the approving body in the methods section
+
+\item Accordance: a statement explicitly saying that the methods were carried out in accordance with the relevant guidelines and regulations
+
+\item Informed consent (for experiments involving humans or human tissue samples): include a statement confirming that informed consent was obtained from all participants and/or their legal guardian/s
+\end{enumerate}
+
+If your manuscript includes potentially identifying patient/participant information, or if it describes human transplantation research, or if it reports results of a clinical trial then  additional information will be required. Please visit (\url{https://www.nature.com/nature-research/editorial-policies}) for Nature Portfolio journals, (\url{https://www.springer.com/gp/authors-editors/journal-author/journal-author-helpdesk/publishing-ethics/14214}) for Springer Nature journals, or (\url{https://www.biomedcentral.com/getpublished/editorial-policies\#ethics+and+consent}) for BMC.
+
+\section{Discussion}\label{sec12}
+
+Discussions should be brief and focused. In some disciplines use of Discussion or `Conclusion' is interchangeable. It is not mandatory to use both. Some journals prefer a section `Results and Discussion' followed by a section `Conclusion'. Please refer to Journal-level guidance for any specific requirements. 
+
+\section{Conclusion}\label{sec13}
+
+Conclusions may be used to restate your hypothesis or research question, restate your major findings, explain the relevance and the added value of your work, highlight any limitations of your study, describe future directions for research and recommendations. 
+
+In some disciplines use of Discussion or 'Conclusion' is interchangeable. It is not mandatory to use both. Please refer to Journal-level guidance for any specific requirements. 
+
+\backmatter
+
+\bmhead{Supplementary information}
+
+If your article has accompanying supplementary file/s please state so here. 
+
+Authors reporting data from electrophoretic gels and blots should supply the full unprocessed scans for key as part of their Supplementary information. This may be requested by the editorial team/s if it is missing.
+
+Please refer to Journal-level guidance for any specific requirements.
+
+\bmhead{Acknowledgements}
+
+Acknowledgements are not compulsory. Where included they should be brief. Grant or contribution numbers may be acknowledged.
+
+Please refer to Journal-level guidance for any specific requirements.
+
+\section*{Declarations}
+
+Some journals require declarations to be submitted in a standardised format. Please check the Instructions for Authors of the journal to which you are submitting to see if you need to complete this section. If yes, your manuscript must contain the following sections under the heading `Declarations':
+
+\begin{itemize}
+\item Funding
+\item Conflict of interest/Competing interests (check journal-specific guidelines for which heading to use)
+\item Ethics approval and consent to participate
+\item Consent for publication
+\item Data availability 
+\item Materials availability
+\item Code availability 
+\item Author contribution
+\end{itemize}
+
+\noindent
+If any of the sections are not relevant to your manuscript, please include the heading and write `Not applicable' for that section. 
+
+%%===================================================%%
+%% For presentation purpose, we have included        %%
+%% \bigskip command. Please ignore this.             %%
+%%===================================================%%
+\bigskip
+\begin{flushleft}%
+Editorial Policies for:
+
+\bigskip\noindent
+Springer journals and proceedings: \url{https://www.springer.com/gp/editorial-policies}
+
+\bigskip\noindent
+Nature Portfolio journals: \url{https://www.nature.com/nature-research/editorial-policies}
+
+\bigskip\noindent
+\textit{Scientific Reports}: \url{https://www.nature.com/srep/journal-policies/editorial-policies}
+
+\bigskip\noindent
+BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies}
+\end{flushleft}
+
+\begin{appendices}
+
+\section{Section title of first appendix}\label{secA1}
+
+An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
+
+%%=============================================%%
+%% For submissions to Nature Portfolio Journals %%
+%% please use the heading ``Extended Data''.   %%
+%%=============================================%%
+
+%%=============================================================%%
+%% Sample for another appendix section			       %%
+%%=============================================================%%
+
+%% \section{Example of another appendix section}\label{secA2}%
+%% Appendices may be used for helpful, supporting or essential material that would otherwise 
+%% clutter, break up or be distracting to the text. Appendices can consist of sections, figures, 
+%% tables and equations etc.
+
+\end{appendices}
+
+%%===========================================================================================%%
+%% If you are submitting to one of the Nature Portfolio journals, using the eJP submission   %%
+%% system, please include the references within the manuscript file itself. You may do this  %%
+%% by copying the reference list from your .bbl file, paste it into the main manuscript .tex %%
+%% file, and delete the associated \verb+\bibliography+ commands.                            %%
+%%===========================================================================================%%
+
+
+\bibliography{sn-bibliography}% common bib file
+%% if required, the content of .bbl file can be included here once bbl is generated
+%%\input sn-article.bbl
+
+\end{document}
